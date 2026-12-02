@@ -37,3 +37,19 @@ Did: Built modular City Weather & Alert Script across http_client.py, weather.py
 Problem: Needed clean separation of concerns, CLI options (--cities, --days, --out), dynamic CSV output (weather_YYYYMMDD.csv), threshold alerts, and offline-testable rules
 Fixed by: Separated API fetching (weather.py), alert/CSV logic (report.py), and CLI/env orchestration (main.py), then verified with pytest and git check-ignore
 Learned: Modular architecture, separation of concerns, argparse CLI design, CSV DictWriter export, and unit testing pure functions with pytest
+
+
+
+## Week 1 Day 7 – Self-Check Quiz
+
+
+1. **Virtual environment:** Har project ke packages aur versions ko baqi projects aur system Python se alag rakhta hai taake conflicts na hon.
+2. **Git vs GitHub:** Git local version control tool hai jo commits/branches track karta hai; GitHub cloud platform hai jahan repo host hoti hai aur PRs/collaboration hota hai.
+3. **`json.loads` vs `json.dumps`:** `json.loads` JSON string ko parh kar Python `dict`/`list` banata hai; `json.dumps` Python `dict`/`list` ko JSON string mein badalta hai.
+4. **`404` par retry:** Nahi, kyunki resource/endpoint maujood nahi hai—dobara request bhejne se `404` khud-ba-khud theek nahi hoga.
+5. **Retry karne wale status codes:** `429` (rate limit) aur `500`, `502`, `503`, `504` (server/gateway errors), kyunki yeh aksar temporary hote hain aur thori der baad kaam kar sakte hain.
+6. **`timeout=` kyun zaroori hai:** Taake network ya server hang hone par script hamesha ke liye ruka na rahe balkay time limit ke baad error/retry handle kar sake.
+7. **Exponential back-off:** Har retry ke darmiyan wait time barhate jana (jaise `2s`, `4s`, `8s`) taake overload ya rate-limited server par foran pressure na pare.
+8. **`logging` vs `print`:** `logging` timestamp, severity level (`INFO`, `ERROR`), aur logger/module info deta hai aur file/console dono mein bheja ja sakta hai, jo automation ke liye zyada reliable hai.
+9. **API key GitHub par push ho jaye to pehla kaam:** Sabse pehle us key ko revoke/disable/rotate karein, phir repo/code se hata kar `.env` mein rakhein (aur zaroorat ho to history bhi clean karein).
+10. **Files alag karne ka faida (`weather.py`, `report.py`, `main.py`):** Separation of concerns rehti hai—`weather.py` API data laata hai, `report.py` alerts/CSV banata hai, `main.py` CLI/env sambhalti hai, aur bina internet ke unit tests (`pytest`) likhna aasan hota hai.
